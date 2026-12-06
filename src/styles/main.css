@@ -1,0 +1,216 @@
+@import "tailwindcss";
+
+@theme {
+  --font-pixel: "Pixelify Sans", monospace;
+  --font-sans: "IBM Plex Sans", system-ui, -apple-system, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, monospace;
+
+  /* Official RackÓU Brand Shell Tokens (Logo / Splash / Title) */
+  --color-brand-navy: #041014;
+  --color-brand-navy-deep: #010810;
+  --color-brand-cyan: #00E7FC;
+  --color-brand-amber: #FCA835;
+  --color-brand-white: #FDFDFD;
+  --color-brand-steel: #425061;
+  --color-brand-steel-dark: #384454;
+
+  /* In-Game Rack & Hub Pixel-Art Tokens (Cursor Handoff) */
+  --color-rack-bg: #0E0F0E;
+  --color-rack-panel: #181A19;
+  --color-rack-shadow: #090A09;
+  --color-rack-border: #343A36;
+  --color-rack-frame: #3A413C;
+  --color-rack-text: #ECEFE9;
+  --color-rack-text-mid: #DFE4DC;
+  --color-rack-text-dim: #9AA39C;
+  --color-rack-amber: #FFB000;
+  --color-rack-amber-dark: #A06F00;
+  --color-rack-gold: #FFD23F;
+  --color-rack-green: #3DFF86;
+  --color-rack-orange: #FF7A1A;
+  --color-rack-red: #FF4A3D;
+  --color-rack-teal: #2FD0C0;
+  --color-rack-violet: #A58CFF;
+  --color-rack-guide: #B38CFF;
+}
+
+:root {
+  /* Safe-area insets (Android edge-to-edge / notches) */
+  --sat: env(safe-area-inset-top, 0px);
+  --sab: env(safe-area-inset-bottom, 0px);
+  --sal: env(safe-area-inset-left, 0px);
+  --sar: env(safe-area-inset-right, 0px);
+
+  /* Brand Shell Custom Properties */
+  --brand-navy: #041014;
+  --brand-navy-deep: #010810;
+  --brand-cyan: #00E7FC;
+  --brand-amber: #FCA835;
+  --brand-white: #FDFDFD;
+  --brand-steel: #425061;
+  --brand-steel-dark: #384454;
+
+  /* Cursor In-Game Tokens */
+  --bg: #0E0F0E;
+  --panel: #181A19;
+  --panel-shadow: #090A09;
+  --border: #343A36;
+  --frame: #3A413C;
+  --text: #ECEFE9;
+  --text-mid: #DFE4DC;
+  --text-dim: #9AA39C;
+  --amber: #FFB000;
+  --amber-dark: #A06F00;
+  --gold: #FFD23F;
+  --green: #3DFF86;
+  --orange: #FF7A1A;
+  --red: #FF4A3D;
+  --teal: #2FD0C0;
+  --violet: #A58CFF;
+  --guide: #B38CFF;
+
+  /* 5 Visual Eras (Accent & Band Background) */
+  --era-1-accent: #FFB000;
+  --era-1-band: #1A1608;
+  --era-2-accent: #A9B8C4;
+  --era-2-band: #14181B;
+  --era-3-accent: #5AA0FF;
+  --era-3-band: #0F1520;
+  --era-4-accent: #BFE6FF;
+  --era-4-band: #121A1F;
+  --era-5-accent: #19F0FF;
+  --era-5-accent-alt: #FF3DF0;
+  --era-5-band: #0C1018;
+}
+
+html,
+body,
+#app {
+  width: 100%;
+  min-height: 100dvh;
+  margin: 0;
+  padding: 0;
+  overflow-x: hidden;
+  touch-action: manipulation;
+  font-family: var(--font-sans);
+  background-color: var(--brand-navy);
+  color: var(--text);
+  -webkit-tap-highlight-color: transparent;
+}
+
+.pixel-art {
+  image-rendering: pixelated;
+  image-rendering: crisp-edges;
+}
+
+.rack-card {
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  box-shadow: 0 3px 0 var(--panel-shadow);
+}
+
+.rack-hazard-stripe {
+  background-image: repeating-linear-gradient(
+    135deg,
+    #FFB000 0 8px,
+    #0E0F0E 8px 16px
+  );
+}
+
+.rack-perforated-bg {
+  background-color: #111312;
+  background-image: radial-gradient(rgba(236, 239, 233, 0.14) 1px, transparent 1px);
+  background-size: 8px 8px;
+}
+
+/* Optional Retro Visual Filters (Pro Store / Settings) */
+.filter-crt {
+  position: relative;
+}
+
+.filter-crt::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 9999;
+  background: repeating-linear-gradient(
+    to bottom,
+    rgba(0, 0, 0, 0.22) 0px,
+    rgba(0, 0, 0, 0.22) 1px,
+    transparent 1px,
+    transparent 3px
+  );
+  mix-blend-mode: multiply;
+}
+
+.filter-amber {
+  filter: sepia(0.75) saturate(1.85) hue-rotate(-14deg) contrast(1.06);
+}
+
+/* Core Animations */
+@keyframes airFlowMove {
+  0% {
+    background-position: 0 0;
+  }
+  100% {
+    background-position: 0 -24px;
+  }
+}
+
+@keyframes boltPop {
+  0% {
+    transform: scale(0.35) rotate(-18deg);
+    opacity: 0;
+  }
+  65% {
+    transform: scale(1.2) rotate(6deg);
+    opacity: 1;
+  }
+  100% {
+    transform: scale(1) rotate(0deg);
+    opacity: 1;
+  }
+}
+
+@keyframes blinkFast {
+  0%,
+  49% {
+    opacity: 1;
+  }
+  50%,
+  100% {
+    opacity: 0.2;
+  }
+}
+
+@keyframes fanSpin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes pulseRing {
+  0% {
+    box-shadow: 0 0 0 0 rgba(0, 231, 252, 0.55);
+  }
+  70% {
+    box-shadow: 0 0 0 10px rgba(0, 231, 252, 0);
+  }
+  100% {
+    box-shadow: 0 0 0 0 rgba(0, 231, 252, 0);
+  }
+}
+
+.anim-bolt-pop {
+  display: inline-block;
+  animation: boltPop 240ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.anim-blink-fast {
+  animation: blinkFast 650ms steps(2, start) infinite;
+}

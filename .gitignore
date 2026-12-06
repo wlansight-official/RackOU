@@ -1,0 +1,33 @@
+# Dependencies & Build Outputs
+node_modules/
+dist/
+*.tsbuildinfo
+
+# Test Artifacts
+playwright-report/
+test-results/
+blob-report/
+coverage/
+
+# Android Build & Local IDE
+android/.gradle/
+android/build/
+android/app/build/
+android/local.properties
+*.iml
+.idea/
+
+# Signing & Secrets (NEVER COMMIT)
+*.keystore
+*.jks
+*.p12
+*.pfx
+keystore_base64.txt
+.env
+.env.*
+!.env.example
+
+# OS / Editor
+.DS_Store
+Thumbs.db
+desktop.ini

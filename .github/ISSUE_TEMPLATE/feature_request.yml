@@ -1,0 +1,17 @@
+name: Sugestão de Melhoria (Feature Request)
+description: Propor uma nova missão, peça de hardware ou melhoria no RackÓU
+title: "[Ideia]: "
+labels: ["enhancement"]
+body:
+  - type: textarea
+    id: summary
+    attributes:
+      label: Qual é a sua ideia?
+      description: Descreva de forma simples o que gostaria de ver no RackÓU.
+    validations:
+      required: true
+  - type: textarea
+    id: benefit
+    attributes:
+      label: Por que isso melhora o jogo?
+      description: Como isso deixa a experiência mais divertida, clara ou educativa?

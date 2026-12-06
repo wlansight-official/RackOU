@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">RackÓU</string>
+    <string name="title_activity_main">RackÓU</string>
+    <string name="package_name">com.wlansight.rackou</string>
+    <string name="custom_url_scheme">com.wlansight.rackou</string>
+</resources>

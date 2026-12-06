@@ -1,0 +1,2 @@
+-keep class com.wlansight.rackou.RackouBillingPlugin { *; }
+-keep class com.android.billingclient.** { *; }

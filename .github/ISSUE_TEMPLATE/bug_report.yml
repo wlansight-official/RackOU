@@ -1,0 +1,59 @@
+name: Relato de Bug (Bug Report)
+description: Reportar um erro ou comportamento inesperado no RackÓU
+title: "[Bug]: "
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Obrigado por ajudar a melhorar o **RackÓU**! Preencha os campos abaixo com o máximo de detalhes possível.
+  - type: input
+    id: version
+    attributes:
+      label: Versão do App
+      description: Veja em Configurações → Detalhes do Jogo (ex. v1.0.0 (1))
+      placeholder: "v1.0.0 (1)"
+    validations:
+      required: true
+  - type: input
+    id: device
+    attributes:
+      label: Aparelho e Android
+      description: Modelo do celular e versão do Android (ex. Pixel 7 / Android 15)
+      placeholder: "Samsung Galaxy A54 · Android 14"
+  - type: dropdown
+    id: area
+    attributes:
+      label: Onde aconteceu?
+      options:
+        - Tela Inicial / Splash
+        - Mapa de Missões / Briefing
+        - Montagem de Rack / Cabos / Energia / Ar
+        - Teste de Estresse (PWR) / Auditoria
+        - Cofre / Museu / Cartão PNG
+        - Sandbox
+        - Compras (Pro) / Anúncios Recompensados
+        - Configurações / Backup JSON
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Passo a passo para reproduzir
+      description: O que você fez antes de o erro acontecer?
+      placeholder: |
+        1. Abri a missão M4...
+        2. Toquei em...
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: O que você esperava que acontecesse?
+    validations:
+      required: true
+  - type: textarea
+    id: logs
+    attributes:
+      label: Logs / Print (opcional)
+      description: Se coletou logs via adb logcat (veja docs/DEBUG_LOGCAT.md), cole aqui.
